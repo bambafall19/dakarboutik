@@ -71,6 +71,7 @@
   .marjiShortcut button{min-height:44px;padding:.5rem .65rem;font-size:.7rem;gap:.3rem}
   .marjiShortcut button svg{width:16px;height:16px}
   .brandHero{min-height:0;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-radius:16px;margin-bottom:.75rem}
+  .brandHero:before{display:none}
   .brandHeroCopy{padding:.85rem}
   .brandHero h1{font-size:1.45rem;margin:0 0 .6rem;line-height:1.12}
   .brandHero .brandEyebrow,.brandHero p,.heroSparkles{display:none}

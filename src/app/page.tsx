@@ -102,7 +102,7 @@ export default async function HomePage() {
         </button>
       </form>
       {shops.some(shop => shop.id === MARJI_SHOP_ID && shop.status === "approved") && (
-        <aside aria-label="Conseils parfumerie MARJI" className="mx-auto flex w-full max-w-6xl flex-col gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <aside aria-label="Conseils parfumerie MARJI" className={styles.marjiShortcut}>
           <div>
             <p className="font-bold text-emerald-950">🌸 Un parfum en tête ? MARJI vous guide</p>
             <p className="mt-1 text-sm text-slate-700">Produits, prix, senteurs et contact vendeur, sans chercher dans les boutiques.</p>

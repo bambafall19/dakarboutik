@@ -63,13 +63,16 @@ export default async function ProductPage({
             )}
           </div>
           <div className={`${brand.productInfo} min-w-0 space-y-5 break-words`}>
-            <p className="font-semibold text-emerald-800">
-              {p.category} · {availabilityLabels[p.availability]}
-            </p>
+            <p className="font-semibold text-emerald-800">{p.category}</p>
             <h1 className="text-2xl font-bold md:text-3xl">{p.title}</h1>
             <p className={brand.price}>
               {p.price.toLocaleString("fr-FR")} FCFA
             </p>
+            <dl className={brand.productFacts} aria-label="Les informations essentielles">
+              <div><dt>Disponibilité</dt><dd>{availabilityLabels[p.availability]}</dd></div>
+              <div><dt>Vendeur</dt><dd>{shop.profile.name}</dd></div>
+              <div><dt>Localisation</dt><dd>{shop.profile.city}</dd></div>
+            </dl>
             <p>
               Proposé par{" "}
               <Link
@@ -81,7 +84,7 @@ export default async function ProductPage({
               · {shop.profile.city}
             </p>
             <p className="text-sm text-slate-600">
-              Disponibilité actualisée le{" "}
+              Fiche mise à jour le{" "}
               {new Date(listing.updated_at).toLocaleDateString("fr-FR", {
                 timeZone: "Africa/Dakar",
               })}
@@ -107,9 +110,14 @@ export default async function ProductPage({
             <h2 id="product-description" className="text-xl font-bold">
               Description du produit
             </h2>
-            <p className="whitespace-pre-line break-words leading-relaxed">
-              {p.description}
-            </p>
+            {p.description.length > 450 ? (
+              <details className={brand.descriptionDetails}>
+                <summary>Voir la description complète</summary>
+                <p className="whitespace-pre-line break-words leading-relaxed">{p.description}</p>
+              </details>
+            ) : (
+              <p className="whitespace-pre-line break-words leading-relaxed">{p.description || "Contactez la boutique pour connaître les caractéristiques de ce produit."}</p>
+            )}
             {isProductUrl(p.productUrl) && (
               <a
                 href={p.productUrl}
